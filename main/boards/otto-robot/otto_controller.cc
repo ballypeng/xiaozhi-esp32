@@ -831,7 +831,13 @@ public:
                                std::string status = "{\"ip\":\"" + ip + "\",\"connected\":true}";
                                return status;
                            });                           
-
+        mcp_server.AddTool("self.audio_speaker.set_mute", "Mute or unmute the speaker",
+                            PropertyList({Property("mute", kPropertyTypeBoolean)}),
+                            [](const PropertyList& properties) -> ReturnValue {
+                                auto codec = Board::GetInstance().GetAudioCodec();
+                                codec->SetOutputVolume(properties["mute"].value<bool>() ? 0 : 50);
+                                return true;
+                            });
         ESP_LOGI(TAG, "MCP工具注册完成");
     }
 
