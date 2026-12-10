@@ -5,6 +5,8 @@
   ottoRobot
 </h1>
 
+> 构建、固件架构、小程序控制、MCP、动作与表情代码路径的完整说明见 [docs/otto-robot_zh.md](../../../docs/otto-robot_zh.md)。
+
 ## 简介
 
 otto 机器人是一个开源的人形机器人平台，具有多种动作能力和互动功能。本项目基于 ESP32 实现了 otto 机器人的控制系统，并加入小智ai。

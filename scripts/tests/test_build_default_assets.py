@@ -268,5 +268,40 @@ class ConfiguredAssetsTest(unittest.TestCase):
             self.assertFalse((root / "unused.bin").exists())
 
 
+COLORIZE_SPEC = importlib.util.spec_from_file_location(
+    "colorize_otto_emoji", ROOT / "scripts" / "colorize_otto_emoji.py"
+)
+COLORIZE = importlib.util.module_from_spec(COLORIZE_SPEC)
+COLORIZE_SPEC.loader.exec_module(COLORIZE)
+
+OTTO_COLOR_EMOJI_DIR = ROOT / "main" / "boards" / "otto-robot" / "emoji"
+
+
+class OttoColorEmojiTest(unittest.TestCase):
+    def test_collection_resolves_to_repository_directory(self):
+        path = BUILD.get_emoji_collection_path("otto-gif-color", str(ROOT / "main" / "assets"), str(ROOT))
+        self.assertEqual(Path(path), OTTO_COLOR_EMOJI_DIR)
+
+    def test_collection_requires_project_root(self):
+        self.assertIsNone(BUILD.get_emoji_collection_path("otto-gif-color", str(ROOT / "main" / "assets")))
+
+    def test_committed_gifs_are_coloured(self):
+        gifs = sorted(OTTO_COLOR_EMOJI_DIR.glob("*.gif"))
+        self.assertTrue(gifs, "otto-gif-color collection has no GIF files")
+        for gif in gifs:
+            data = gif.read_bytes()
+            tables = COLORIZE.find_color_tables(data)
+            self.assertTrue(tables, f"{gif.name} has no colour table")
+            entries = [
+                data[offset + index * 3:offset + index * 3 + 3]
+                for offset, count in tables
+                for index in range(count)
+            ]
+            self.assertTrue(
+                any(entry[0] != entry[1] or entry[1] != entry[2] for entry in entries),
+                f"{gif.name} is still grayscale",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

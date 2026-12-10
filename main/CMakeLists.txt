@@ -814,7 +814,9 @@ elseif(CONFIG_BOARD_TYPE_OTTO_ROBOT)
     set(BOARD_DIR "otto-robot")
     set(BUILTIN_TEXT_FONT font_noto_sans_basic_16_4)
     set(BUILTIN_ICON_FONT font_material_symbols_16_4)
-    set(DEFAULT_EMOJI_COLLECTION otto-gif)
+    # Project-owned colour variant of the upstream grayscale otto-gif collection.
+    # Regenerate with: python scripts/colorize_otto_emoji.py
+    set(DEFAULT_EMOJI_COLLECTION otto-gif-color)
 elseif(CONFIG_BOARD_TYPE_ELECTRON_BOT)
     set(BOARD_DIR "electron-bot")
     set(BUILTIN_TEXT_FONT font_noto_sans_basic_20_4)
